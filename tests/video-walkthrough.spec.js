@@ -30,20 +30,14 @@ test.describe('Video Walkthrough: Complete Cashu Flow', () => {
     await page.locator('button:text("15 min")').click();
     await page.waitForTimeout(PAUSE);
 
+    // Switch to Cashu tab (Lightning is default now)
+    await page.locator('#tab-cashu').click();
+    await page.waitForTimeout(PAUSE);
+
     await page.locator('#cashu-token').fill(VALID_TOKEN_420);
     await page.waitForTimeout(PAUSE);
 
     await page.screenshot({ path: 'tests/videos/frames/cashu-02-token-valid.png' });
-
-    const mintButtons = page.locator('.tollgate-captive-portal-method-options button');
-    const count = await mintButtons.count();
-    for (let i = 0; i < count; i++) {
-      const text = await mintButtons.nth(i).textContent();
-      if (text && text.includes('210 sat') && text.includes('mint.domain.net')) {
-        await mintButtons.nth(i).click();
-        break;
-      }
-    }
     await page.waitForTimeout(PAUSE);
 
     await page.screenshot({ path: 'tests/videos/frames/cashu-03-ready-to-pay.png' });

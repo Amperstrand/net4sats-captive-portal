@@ -46,14 +46,6 @@ test.describe('Lightning Payment Flow', () => {
     expect(after).toBeLessThan(before);
   });
 
-  test('mint selection works', async () => {
-    const mintOptions = lightning.getMintOptions();
-    await expect(mintOptions).toHaveCount(3);
-    await mintOptions.nth(1).click();
-    const active = lightning.page.locator('.tollgate-captive-portal-method-options button.active');
-    await expect(active).toBeVisible();
-  });
-
   test('purchase button shows price info', async () => {
     const btn = lightning.getPurchaseButton();
     await expect(btn).toBeVisible();

@@ -12,7 +12,7 @@ test.describe('Smoke Tests', () => {
   });
 
   test.afterAll(async () => {
-    await page.close();
+    if (page) await page.close();
   });
 
   test('page loads without console errors', async () => {

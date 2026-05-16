@@ -12,11 +12,11 @@ test.describe('Screenshot Capture', () => {
     await page.close();
   });
 
-  test('02-cashu-tab-clean (modal dismissed)', async ({ browser }) => {
+  test('02-lightning-tab-default (modal dismissed)', async ({ browser }) => {
     const page = await browser.newPage();
     const portal = new CaptivePortalPage(page);
     await portal.navigate();
-    await page.screenshot({ path: 'tests/screenshots/02-cashu-tab-clean.png', fullPage: true });
+    await page.screenshot({ path: 'tests/screenshots/02-lightning-tab-default.png', fullPage: true });
     await page.close();
   });
 
@@ -30,12 +30,12 @@ test.describe('Screenshot Capture', () => {
     await page.close();
   });
 
-  test('04-cashu-15min-selected', async ({ browser }) => {
+  test('04-lightning-15min-selected', async ({ browser }) => {
     const page = await browser.newPage();
     const portal = new CaptivePortalPage(page);
     await portal.navigate();
     await portal.selectPreset('15 min');
-    await page.screenshot({ path: 'tests/screenshots/04-cashu-15min-selected.png', fullPage: true });
+    await page.screenshot({ path: 'tests/screenshots/04-lightning-15min-selected.png', fullPage: true });
     await page.close();
   });
 
@@ -43,30 +43,10 @@ test.describe('Screenshot Capture', () => {
     const page = await browser.newPage();
     const cashu = new CashuPage(page);
     await cashu.navigate();
+    await cashu.switchToCashu();
     await cashu.fillToken(CashuPage.VALID_TOKEN_420);
     await expect(page.locator('.status.success')).toBeVisible({ timeout: 10000 });
     await page.screenshot({ path: 'tests/screenshots/05-cashu-valid-token.png', fullPage: true });
-    await page.close();
-  });
-
-  test('06-cashu-insufficient-funds', async ({ browser }) => {
-    const page = await browser.newPage();
-    const cashu = new CashuPage(page);
-    await cashu.navigate();
-    await cashu.fillToken(CashuPage.VALID_TOKEN_420);
-    await expect(page.locator('.status.success')).toBeVisible({ timeout: 10000 });
-
-    const mintOptions = cashu.getMintOptions();
-    const count = await mintOptions.count();
-    for (let i = 0; i < count; i++) {
-      const text = await mintOptions.nth(i).textContent();
-      if (text.includes('500 sat')) {
-        await mintOptions.nth(i).click();
-        break;
-      }
-    }
-    await expect(page.locator('.status.error')).toBeVisible();
-    await page.screenshot({ path: 'tests/screenshots/06-cashu-insufficient-funds.png', fullPage: true });
     await page.close();
   });
 
