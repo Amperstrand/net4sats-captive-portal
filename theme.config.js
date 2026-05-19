@@ -1,8 +1,11 @@
+import net4satsLogo from './src/assets/net4sats-logo-colour.png';
+import net4satsIcon from './src/assets/net4sats-icon-white.png';
+
 export default {
   brand: {
     name: 'net4sats',
-    logo: 'https://net4sats.cash/assets/logo/colour/net4sats-logo-colour.png',
-    icon: 'https://net4sats.cash/assets/icon/white/net4sats-icon-white.png',
+    logo: net4satsLogo,
+    icon: net4satsIcon,
     poweredByText: 'TollGate',
     poweredByUrl: 'https://tollgate.me/',
   },
@@ -21,8 +24,8 @@ export default {
     themeColor: '#f60',
     backgroundColor: '#080e1d',
     icons: {
-      192: 'https://net4sats.cash/assets/icon/white/net4sats-icon-white.png',
-      512: 'https://net4sats.cash/assets/icon/white/net4sats-icon-white.png',
+      192: net4satsIcon,
+      512: net4satsIcon,
     },
   },
 

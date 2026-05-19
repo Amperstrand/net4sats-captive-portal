@@ -3,12 +3,7 @@
   "name": "net4sats",
   "icons": [
     {
-      "src": "https://net4sats.cash/assets/icon/192/net4sats-icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "https://net4sats.cash/assets/icon/512/net4sats-icon-512.png",
+      "src": "net4sats-icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
