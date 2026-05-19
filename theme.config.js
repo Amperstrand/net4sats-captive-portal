@@ -31,6 +31,6 @@ export default {
 
   features: {
     sizeSelector: true,
-    pwaModal: true,
+    pwaModal: false,
   },
 };
